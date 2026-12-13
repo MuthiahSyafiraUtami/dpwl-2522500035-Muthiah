@@ -48,7 +48,6 @@ public function tambah(): void
 {
     require_admin_login();
 
-    // kode selanjutnya
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $data = [
             'user_plg' => trim($_POST['user_plg'] ?? ''),
@@ -133,12 +132,12 @@ public function tambah(): void
     }
 
     $this->view('admin/penyewa_view', [
-    'username' => $_SESSION['admin_username'],
-    'penyewa' => [],
-    'flash' => null,
-    'mode' => 'tambah',
-    'penyewa_dipilih' => null,
-    'error' => null
+        'username' => $_SESSION['admin_username'],
+        'penyewa' => $this->model->getAll(),
+        'flash' => null,
+        'mode' => 'tambah',
+        'penyewa_dipilih' => null,
+        'error' => null,
     ]);
 }
 
