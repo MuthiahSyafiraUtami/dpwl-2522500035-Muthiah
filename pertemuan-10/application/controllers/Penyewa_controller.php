@@ -6,7 +6,7 @@ require_once APPPATH . 'models/Transaksi_model.php';
 class Penyewa_controller extends Controller
 {
     private Penyewa_model $model;
-    private pembayaran_model $transaksiModel;
+    private Transaksi_model $transaksiModel;
 
   public function __construct()
 {
@@ -14,7 +14,7 @@ class Penyewa_controller extends Controller
     require_once APPPATH . 'helpers/flash_helper.php';
 
     $this->model = new Penyewa_model();
-    $this->transaksiModel = new pembayaran_model();
+    $this->transaksiModel = new Transaksi_model();
 }
 // UTS: menampilkan halaman manajemen data penyewa
 public function index(): void
@@ -48,7 +48,6 @@ public function tambah(): void
 {
     require_admin_login();
 
-    // kode selanjutnya
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $data = [
             'user_plg' => trim($_POST['user_plg'] ?? ''),
@@ -133,12 +132,12 @@ public function tambah(): void
     }
 
     $this->view('admin/penyewa_view', [
-    'username' => $_SESSION['admin_username'],
-    'penyewa' => [],
-    'flash' => null,
-    'mode' => 'tambah',
-    'penyewa_dipilih' => null,
-    'error' => null
+        'username' => $_SESSION['admin_username'],
+        'penyewa' => $this->model->getAll(),
+        'flash' => null,
+        'mode' => 'tambah',
+        'penyewa_dipilih' => null,
+        'error' => null,
     ]);
 }
 

@@ -48,7 +48,8 @@ $pembayaran = is_array($pembayaran ?? null) ? $pembayaran : [];
                             <th>Nominal</th>
                             <th>Tanggal Pembayaran</th>
                             <th>Status</th>
-                            <th>Bukti Transfer</th>
+                            <th>Bukti</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
 
@@ -89,32 +90,21 @@ $pembayaran = is_array($pembayaran ?? null) ? $pembayaran : [];
                                     </span>
                                 </td>
 
-                                <td style="min-width: 230px;">
-                                    <?php if (!empty($item['ft_byr'])): ?>
-                                        <span class="text-success d-block mb-2">
-                                            Sudah diunggah
-                                        </span>
-                                        
-                                    <a href="<?= $e(base_url('uploads/bayar/' . rawurlencode($item['ft_byr']))) ?>" target="_blank" class="btn btn-sm btn-info mb-2">
-                                        Lihat Bukti
-                                    </a>
-                                    
-                                    <?php else: ?>
-                                        <span class="text-danger d-block mb-2">
-                                            Belum diunggah
-                                        </span>
-                                        
-                                    <?php endif; ?>
+                                <td>
+    <?php if (!empty($item['ft_byr'])): ?>
+        <span class="text-success">Sudah diunggah</span>
+    <?php else: ?>
+        <span class="text-danger">Belum diunggah</span>
+    <?php endif; ?>
+</td>
 
-                                    <?php if (($item['sttus_byr'] ?? '') === 'pending'): ?>
-                                        <form action="<?= $e(site_url('transaksi/upload-bukti-pembayaran')) ?>" method="POST" enctype="multipart/form-data">
-                                            <input type="hidden" name="kode_bayar" value="<?= $e($item['kode_bayar']) ?>">
-                                            <input type="file" name="ft_byr" class="form-control form-control-sm mb-2" accept=".jpg,.jpeg,.png,.webp,.pdf" required>
-                                            
-                                            <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-upload"></i><?= !empty($item['ft_byr']) ? 'Ganti Bukti' : 'Upload Bukti' ?></button>
-                                        </form>
-                                    <?php endif; ?>
-                                </td>
+<td>
+    <a href="<?= $e(site_url(
+        'pembayaran/detail/' . str_replace('/', '~', $item['kode_bayar'])
+    )) ?>" class="btn btn-outline-primary btn-sm">
+        Detail
+    </a>
+</td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

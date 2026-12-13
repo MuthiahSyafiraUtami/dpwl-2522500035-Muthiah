@@ -1,4 +1,5 @@
 <?php
+
 class Admin extends Controller
 {
     public function index(): void
@@ -8,7 +9,7 @@ class Admin extends Controller
         require_admin_login();
 
         $this->view('admin/index', [
-            'username' => 'muthiah'
+            'username' => $_SESSION['admin_username']
         ]);
     }
 }

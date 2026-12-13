@@ -129,7 +129,7 @@ $urlProses = site_url('admin/pembayaran/pelunasan/proses/' . str_replace('/', '~
 <table class="table table-bordered table-striped">
 <thead>
 <tr>
-    <th>No.</th>
+<th>No.</th>
 <th>Kode Bayar</th>
 <th>Tanggal</th>
 <th>Jenis</th>
@@ -158,6 +158,7 @@ $urlProses = site_url('admin/pembayaran/pelunasan/proses/' . str_replace('/', '~
 <td>
 <?php if ($namaBukti !== ''): ?>
 <a href="<?= $e(base_url('uploads/bayar/' . rawurlencode($namaBukti))) ?>"
+
 target="_blank" rel="noopener">Lihat bukti</a>
 <?php else: ?>
 -
@@ -184,7 +185,10 @@ dan status transaksi diperbarui menjadi <strong>lunas</strong>.
 Status kendaraan tidak diubah pada P10 karena proses penyerahan
 kendaraan dilakukan pada P11.
 </div>
-<form method="post" action="<?= $e($urlProses) ?>" enctype="multipart/form-data" id="formpelunasan">
+
+<form method="post" action="<?= $e($urlProses) ?>" enctype="multipart/form-data" id="form-
+pelunasan">
+
 <div class="form-group">
 <label for="mtode_byr">Metode pembayaran</label>
 <select name="mtode_byr" id="mtode_byr" class="form-control" required>
@@ -198,13 +202,19 @@ kendaraan dilakukan pada P11.
 <input type="file" name="ft_byr" id="ft_byr" class="form-control"
 accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
 <p class="help-block">Unggah bukti transfer yang diterima admin melalui WhatsApp. Format
+
 JPEG, PNG, atau WEBP, maksimal 5 MB.</p>
+
 </div>
 <button type="submit" class="btn btn-success"
 onclick="return confirm('Catat pelunasan sebesar Rp <?= number_format($sisaKewajiban, 0,
+
 ',', '.') ?>? Pastikan pembayaran benar-benar telah diterima.')">
+
 <i class="fa fa-check"></i> Catat Pelunasan Rp <?= number_format($sisaKewajiban, 0, ',',
+
 '.') ?>
+
 </button>
 </form>
 <?php elseif ($adaRecordPelunasan): ?>

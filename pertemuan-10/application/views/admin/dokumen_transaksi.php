@@ -40,8 +40,7 @@ margin-bottom: 22px;
 border-bottom: 2px solid #333;
 text-align: center;
 }
-
-document-header h1 {
+.document-header h1 {
 margin: 0 0 5px;
 font-size: 22px;
 }
@@ -238,9 +237,12 @@ display: block;
 <td><?= $e($item['no_plat'] ?? '-') ?></td>
 <td><?= $e($item['nm_mobil'] ?? '-') ?></td>
 <td class="numeric">Rp <?= number_format((int) ($item['hrg_sewa'] ?? 0), 0, ',', '.')
+
 ?></td>
+
 <td class="numeric"><?= (int) ($item['n_hari'] ?? 0) ?> hari</td>
 <td class="numeric">Rp <?= number_format((int) ($item['subtotal'] ?? 0), 0, ',', '.')
+
 ?></td>
 </tr>
 <?php endforeach;
