@@ -77,14 +77,6 @@ href="<?= $e(site_url('katalog')) ?>#katalog">
 Katalog Kendaraan
 </a>
 </li>
-<?php if ($isPenyewaLogin): ?>
-    <li class="nav-item">
-        <a class="nav-link"
-            href="<?= $e(site_url('pembayaran')) ?>">
-            Pembayaran
-        </a>
-    </li>
-<?php endif; ?>
 <?php if (!$isPenyewaLogin): ?>
 <li class="nav-item">
 <a class="nav-link"

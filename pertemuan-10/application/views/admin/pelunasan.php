@@ -68,14 +68,11 @@ s.d.
 <td>Rp <?= number_format((int) ($item['total_transaksi'] ?? 0), 0, ',', '.') ?></td>
 <td>Rp <?= number_format((int) ($item['total_terbayar'] ?? 0), 0, ',', '.') ?></td>
 <td><strong>Rp <?= number_format((int) ($item['sisa_kewajiban'] ?? 0), 0, ',', '.')
-
 ?></strong></td>
 <td>
 <a class="btn btn-primary btn-xs"
 href="<?= $e(site_url('admin/pembayaran/pelunasan/' . str_replace('/', '~', (string)
-
 ($item['kode_sewa'] ?? '')))) ?>">
-
 <i class="fa fa-search"></i> Detail / Proses
 </a>
 </td>
