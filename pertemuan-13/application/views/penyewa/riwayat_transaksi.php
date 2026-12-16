@@ -1,5 +1,5 @@
-
 <?php
+
 $e = static fn($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $rp = static fn($v): string => 'Rp ' . number_format((float) $v, 0, ',', '.');
 
