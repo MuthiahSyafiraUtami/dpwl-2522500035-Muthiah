@@ -231,3 +231,24 @@ Hasil implementasi meliputi:
 - Penanganan kondisi laporan kosong dan pesan kesalahan tetap disediakan agar informasi ditampilkan sesuai kondisi data.
 
 **Status Implementasi:** Selesai.
+
+
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario | Hasil Aktual | Status |
+| --- | ----------------------------------------------- | ------------ | ------ |
+| 1 | Menampilkan dasbor analitik | Dasbor admin menampilkan ringkasan informasi dan indikator transaksi | Sesuai |
+| 2 | Filter periode dasbor | Dasbor menampilkan data sesuai rentang tanggal yang dipilih | Sesuai |
+| 3 | Menampilkan grafik transaksi berdasarkan status | Grafik Doughnut menampilkan jumlah transaksi berdasarkan status | Sesuai |
+| 4 | Menampilkan halaman Laporan Sewa | Halaman Laporan Sewa berhasil ditampilkan beserta komponen filter dan rekapitulasi | Sesuai |
+| 5 | Filter periode laporan | Data laporan berubah sesuai tanggal mulai dan tanggal selesai yang dipilih | Sesuai |
+| 6 | Menampilkan ringkasan pembayaran dan denda | Total pembayaran valid dan total denda ditampilkan sesuai data periode | Sesuai |
+| 7 | Menampilkan tabel laporan transaksi | Tabel menampilkan rincian transaksi dan identitas penyewa | Sesuai |
+| 8 | Pengujian regresi menu dan fitur P1–P13 | Menu dan fitur dari tahap sebelumnya tetap dapat digunakan | Sesuai |
+
+Catatan pengujian:
+
+- Tanggal pengujian : 17 Desember 2026
+- Data uji : Data transaksi penyewaan, pembayaran, pengembalian, dan denda yang tersedia pada basis data.
+- Temuan : Pengujian dilakukan untuk memastikan tampilan dasbor analitik dan laporan sewa berjalan sesuai kebutuhan Modul P14.
+- Perbaikan : Penyesuaian dilakukan pada bagian kode View yang ditemukan memiliki kesalahan penulisan agar struktur tampilan dan fungsi dapat berjalan sebagaimana mestinya.
