@@ -77,3 +77,42 @@ Keluaran cetak dikembangkan dengan ketentuan:
 - Tidak mengubah struktur basis data tanpa kebutuhan yang terbukti.
 **Catatan:** Implementasi dan hasil pengujian akan dicatat pada
 bagian berikutnya sesuai tahapan pengembangan P15.
+
+## C. Pengolahan Data Laporan untuk Keluaran Cetak
+
+### C.1. Model yang Digunakan
+
+Model pengolahan laporan menggunakan berkas:
+`application/models/Dasbor_model.php`
+Method yang digunakan:
+`getLaporanTransaksi($tanggalMulai, $tanggalSelesai)`
+Method tersebut digunakan kembali untuk memperoleh data laporan Sewa berdasarkan periode transaksi.
+
+### C.2. Teknik Pengolahan Data
+
+Pengolahan data laporan menerapkan:
+1. MySQLi untuk koneksi dan interaksi dengan basis data.
+2. Prepared statement untuk pemrosesan parameter periode.
+3. INNER JOIN untuk menghubungkan transaksi dengan data penyewa.
+4. Subquery untuk menghitung jumlah kendaraan, pembayaran valid, dan denda.
+5. COUNT() dan SUM() untuk penghitungan data.
+6. Filtering berdasarkan tanggal mulai transaksi.
+
+### C.3. Hasil Pemeriksaan
+
+- Periode yang diperiksa: Berdasarkan tanggal mulai dan tanggal selesai yang dipilih.
+
+- Kondisi data: data tersedia.
+
+- Kesesuaian data transaksi: Data transaksi dan penyewa dihubungkan menggunakan INNER JOIN.
+
+- Kesesuaian jumlah kendaraan: Dihitung menggunakan COUNT() dari tabel t_pilih.
+
+- Kesesuaian pembayaran dan denda: Dihitung menggunakan SUM() dari tabel t_bayar dan t_denda.
+
+- Temuan atau perbaikan: Tidak ada.
+
+### C.4. Kesimpulan
+
+Model laporan Sewa dapat digunakan kembali untuk menyediakan data pada halaman laporan
+dan keluaran cetak.
