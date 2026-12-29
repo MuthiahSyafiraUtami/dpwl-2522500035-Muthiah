@@ -247,3 +247,66 @@ Temuan atau perbaikan: Tidak ada
 
 View laporan dan keluaran cetak telah berhasil menyajikan data berdasarkan periode
 yang dipilih dengan rekapitulasi dan rincian transaksi yang konsisten.
+
+## Penguatan Arsitektur MVC
+
+### Alur Pemrosesan Aplikasi
+Alur pemrosesan aplikasi menggunakan pola arsitektur Model-View-Controller (MVC), dimulai dari Front Controller hingga menghasilkan tampilan kepada pengguna.
+
+Alur pemrosesan pada fitur Laporan Sewa P15 adalah sebagai berikut:
+
+- Front Controller (index.php)
+Menjadi titik awal masuknya permintaan pengguna ke aplikasi. Front Controller menyiapkan konfigurasi dan komponen dasar aplikasi sebelum proses routing dilakukan.
+
+- Router (routes.php)
+Membaca konfigurasi route dan mengarahkan permintaan berdasarkan URL. Contohnya, route admin/laporan/sewa diarahkan menuju Laporan_controller/sewa.
+
+- Controller (Laporan_controller.php)
+Menerima permintaan dari Router, memeriksa hak akses admin, memvalidasi metode HTTP, serta mengatur proses pengambilan dan penyajian data laporan.
+
+- Model (Dasbor_model.php)
+Mengelola proses pengambilan data dari basis data melalui method getLaporanTransaksi(), termasuk pengolahan data transaksi, jumlah kendaraan, pembayaran valid, dan denda.
+
+- Basis Data (MySQL)
+Menyediakan data yang diperlukan oleh Model melalui tabel transaksi, penyewa, kendaraan, pembayaran, pengembalian, dan denda sesuai kebutuhan query laporan.
+
+- View (laporan_sewa.php dan laporan_sewa_cetak.php)
+Menampilkan hasil pengolahan data kepada pengguna. View laporan_sewa.php digunakan untuk menampilkan halaman laporan, sedangkan laporan_sewa_cetak.php digunakan untuk menampilkan keluaran laporan yang siap dicetak atau disimpan sebagai PDF.
+
+Dengan alur tersebut, setiap permintaan diproses melalui komponen MVC secara terstruktur hingga menghasilkan tampilan sesuai kebutuhan pengguna.
+
+### Pemisahan Tanggung Jawab
+Penerapan arsitektur MVC pada aplikasi Homemade MVC memiliki pembagian tanggung jawab sebagai berikut:
+
+| Komponen | Tanggung Jawab | 
+| ------------------------- | ----------------- |
+| Front Controller | Menjadi pintu masuk utama aplikasi dan menyiapkan komponen dasar sebelum permintaan diproses. | 
+| Router | Memetakan URL ke Controller dan method yang sesuai berdasarkan konfigurasi route. | 
+| Controller | Mengatur alur permintaan, pemeriksaan akses, validasi input, pemanggilan Model, dan pemilihan View. | 
+| Model | Mengelola komunikasi dengan basis data serta menjalankan proses pengambilan dan pengolahan data. | 
+| View | Menampilkan data yang telah disiapkan Controller kepada pengguna tanpa menangani proses query basis data. | 
+
+Pemisahan tanggung jawab tersebut diterapkan pada fitur Laporan Sewa P15. Controller tidak menjalankan query SQL secara langsung, melainkan menggunakan Model untuk memperoleh data. Sementara itu, View berfokus pada penyajian laporan dan keluaran cetak.
+
+Dengan demikian, setiap komponen memiliki fungsi yang berbeda dan saling berhubungan dalam menjalankan aplikasi.
+
+
+### Pemetaan Homemade MVC dengan Framework Web
+Homemade MVC yang dikembangkan pada praktikum memiliki konsep dasar yang serupa dengan arsitektur MVC pada CodeIgniter 3. Pemetaan komponen dilakukan sebagai berikut:
+
+| Komponen Homemade MVC | Komponen Codelgniter 3 | Keterangan|
+| --------------------- | ---------------------- | -----------|
+| index.php | index.php | Menjadi titik masuk utama aplikasi.|
+| routes.php | application/config/routes.php | Mengatur pemetaan URL menuju Controller.|
+| Controller.php | CI_Controller | Menjadi kelas dasar bagi Controller.|
+| Laporan_controller.php | Controller pada folder application/controllers | Mengatur alur permintaan dan menghubungkan Model dengan View.|
+| Dasbor_model.php | Model pada folder application/models | Mengelola pengambilan dan pengolahan data.|
+| Laporan_sewa.php | View pada folder application/views | Menampilkan halaman laporan kepada pengguna.|
+| laporan_sewa_cetak.php | View pada folder application/views | Menampilkan keluaran laporan untuk proses pencetakan.|
+
+Pemetaan tersebut menunjukkan bahwa komponen Homemade MVC telah menerapkan konsep dasar yang juga digunakan pada CodeIgniter 3. Perbedaannya terletak pada mekanisme internal dan fasilitas yang disediakan framework. Pada Homemade MVC, beberapa proses dasar seperti routing dan pemanggilan komponen diatur melalui kode yang dikembangkan sendiri, sedangkan CodeIgniter 3 menyediakan struktur dan mekanisme bawaan untuk mendukung proses tersebut.
+
+### Kesimpulan
+Pengembangan fitur P15 memperkuat pemahaman mengenai penerapan arsitektur Model-View-Controller (MVC), khususnya dalam pemisahan tanggung jawab setiap komponen aplikasi. Proses permintaan dimulai dari Front Controller, diteruskan melalui Router menuju Controller, kemudian Controller menggunakan Model untuk memperoleh data dari basis data dan menyajikannya melalui View.
+
+Selain itu, pemetaan Homemade MVC dengan CodeIgniter 3 memberikan pemahaman mengenai kesamaan konsep dasar antara arsitektur MVC yang dikembangkan secara mandiri dengan framework web. Pemahaman tersebut menjadi bekal untuk mempelajari framework web, karena konsep routing, Controller, Model, dan View telah diterapkan secara langsung dalam pengembangan aplikasi DPWL.
