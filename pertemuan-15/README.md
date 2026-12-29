@@ -197,3 +197,53 @@ Catat hasil pemeriksaan aktual berikut:
 **Catatan temuan dan perbaikan:** Tidak ada.
 
 **Status Pemeriksaan E.3:** Sesuai.
+
+## F. Pengembangan View Laporan dan Keluaran Cetak
+
+### F.1. Perubahan View Laporan
+
+Berkas yang diperbarui:
+`application/views/admin/laporan_sewa.php`
+
+Perubahan:
+
+- Menambahkan tombol Cetak Laporan.
+- Meneruskan parameter tanggal mulai dan tanggal selesai ke route cetak.
+- Membuka keluaran cetak pada tab baru.
+
+### F.2. View Keluaran Cetak
+
+Berkas baru:
+`application/views/admin/laporan_sewa_cetak.php`
+
+Informasi yang disajikan:
+
+- Judul dan periode laporan.
+- Total pembayaran sewa valid.
+- Total denda.
+- Jumlah transaksi.
+- Rincian transaksi penyewaan.
+
+Teknik pencetakan:
+
+- CSS @page untuk ukuran dan orientasi kertas.
+- CSS @media print untuk mengatur elemen yang dicetak.
+- window.print() untuk membuka fasilitas pencetakan browser.
+
+### F.3. Hasil Pengujian
+
+- Tombol Cetak Laporan: berhasil.
+- Penerusan parameter periode: berhasil.
+- Kesesuaian rekapitulasi: berhasil.
+- Kesesuaian rincian transaksi: berhasil.
+- Penanganan data kosong: berhasil.
+- Tampilan pratinjau cetak: berhasil.
+- Penyimpanan PDF: berhasil.
+- Pengendalian akses route cetak: berhasil.
+
+Temuan atau perbaikan: Tidak ada
+
+### F.4. Kesimpulan
+
+View laporan dan keluaran cetak telah berhasil menyajikan data berdasarkan periode
+yang dipilih dengan rekapitulasi dan rincian transaksi yang konsisten.
